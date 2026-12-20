@@ -70,8 +70,8 @@
 ## Документация
 
 Подробная проектная документация (концепция, бэклог, пользовательские истории, тест-кейсы, диаграммы вариантов использования и блок-схемы) находится в файлах:
-- `Otchet_Lab12_Maze_Roguelike_v4.docx`
-- `UseCase_Diagrams_Maze_Roguelike_v4.docx`
+- `Otchet_Lab12_Maze_Roguelike.docx`
+- `UseCase_Diagrams_Maze_Roguelike.docx`
 
 ## Команда
 
