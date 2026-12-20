@@ -7,13 +7,13 @@ const char HEAL_CHAR = 'H';
 
 
 void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& en) {
-    char key = _getch();
+    wchar_t key = _getwch();
 
     int dx = 0; int dy = 0;
-    if (key == 'w' || key == 'W' || key == 'ц' || key == 'Ц') dy = -1;
-    else if (key == 's' || key == 'S' || key == 'ы' || key == 'Ы') dy = 1;
-    else if (key == 'a' || key == 'A' || key == 'а' || key == 'А') dx = -1;
-    else if (key == 'd' || key == 'D' || key == 'в' || key == 'В') dx = 1;
+    if (key == L'w' || key == L'W' || key == L'ц' || key == L'Ц') dy = -1;
+    else if (key == L's' || key == L'S' || key == L'ы' || key == L'Ы') dy = 1;
+    else if (key == L'a' || key == L'A' || key == L'ф' || key == L'Ф') dx = -1;
+    else if (key == L'd' || key == L'D' || key == L'в' || key == L'В') dx = 1;
     else return;
 
     int double_move = 1;
