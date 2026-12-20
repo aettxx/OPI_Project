@@ -1,8 +1,12 @@
 #pragma once
 #include <vector>
+#include <string>
 
 const int H = 27; // Высота карты
 const int W = 66; // Ширина карты
+const char BONUS_SYMB = 219;
+
+extern bool getBonus;
 
 struct Player { // Параметры игрока
 	int x;
@@ -19,3 +23,4 @@ struct Enemy { // параметры противников
 void reset_cursor();
 void hide_cursor();
 bool finish(Player& pl, std::vector<Enemy>& en);
+void spawnBonus(std::vector<std::string>& map);

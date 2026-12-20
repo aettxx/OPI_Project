@@ -1,6 +1,9 @@
 #include <iostream>
 #include <windows.h>
+#include <string>
 #include "structs_win_loose.h"
+
+bool getBonus = false;
 
 void reset_cursor() {
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -50,4 +53,13 @@ bool finish(Player& pl, std::vector<Enemy>& en) {  // функция конца
 	return false;
 }
 
-
+void spawnBonus(std::vector<std::string>& map) {
+	while (true) {
+		int y = 1 + rand() % (H - 2);
+		int x = 1 + rand() % (W - 2);
+		if (map[y][x] == ' ') {
+			map[y][x] = BONUS_SYMB;
+			break;
+		}
+	}
+}
