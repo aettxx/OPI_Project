@@ -1,9 +1,7 @@
 ﻿#include "move.h"
 #include <conio.h>
 
-const int ENEMY_DAMAGE = 30;
-const int  HEAL_AMOUNT = 20;
-const char HEAL_CHAR = 'H';
+
 
 
 void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& en) {

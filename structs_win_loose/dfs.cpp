@@ -3,9 +3,9 @@
 #include <string>
 #include <cstdlib>
 #include "dfs.h"
+#include "structs_win_loose.h"
 
-const int W = 66;
-const int H = 27;
+
 
 void dfs(int x, int y, std::vector<std::string>& map) {
 	map[y][x] = ' ';

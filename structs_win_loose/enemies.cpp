@@ -1,4 +1,5 @@
 #include "enemies.h"
+#include "structs_win_loose.h"
 #include <cstdlib>
 #include <queue>
 using namespace std;
@@ -36,6 +37,7 @@ void spawnEnemies(vector<string>& map, vector<Enemy>& en) //создание п�
             enemy.x = x;
             enemy.y = y;
             enemy.alive = true;
+            map[y][x] = 'G';
             en.push_back(enemy);
             placed = true;
         }
@@ -86,7 +88,7 @@ void moveEnemy(vector<Enemy>& en, //перемещение
                 if (newX < 0 || newX >= width ||
                     newY < 0 || newY >= height)
                     continue;
-                if (map[newY][newX] == '#')
+                if (map[newY][newX] == '#' || map[newY][newX] == 'H')
                     continue;
                 if (visited[newY][newX])
                     continue;
@@ -121,8 +123,22 @@ void moveEnemy(vector<Enemy>& en, //перемещение
         }
         if (found)
         {
-            en[i].x = firstX[pl.y][pl.x];
-            en[i].y = firstY[pl.y][pl.x];
+            int nextX = firstX[pl.y][pl.x];
+            int nextY = firstY[pl.y][pl.x];
+
+
+            map[en[i].y][en[i].x] = ' ';
+
+            if (nextX == pl.x && nextY == pl.y) {
+                pl.hp -= ENEMY_DAMAGE;
+                en.erase(en.begin() + i);
+                i--;
+            }
+            else {
+                en[i].x = nextX;
+                en[i].y = nextY;
+                map[nextY][nextX] = 'G';
+            }
         }
     }
 }
