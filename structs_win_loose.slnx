@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="structs_win_loose/structs_win_loose.vcxproj" />
+  <Project Path="structs_win_loose/structs_win_loose.vcxproj" Id="cd521c41-1802-4bb4-8105-0fd01d8dd6df" />
 </Solution>
