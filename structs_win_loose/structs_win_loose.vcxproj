@@ -140,11 +140,13 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="dfs.cpp" />
+    <ClCompile Include="enemies.cpp" />
     <ClCompile Include="move.cpp" />
     <ClCompile Include="structs.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="dfs.h" />
+    <ClInclude Include="enemies.h" />
     <ClInclude Include="move.h" />
     <ClInclude Include="structs_win_loose.h" />
   </ItemGroup>
