@@ -5,6 +5,7 @@ const int ENEMY_DAMAGE = 30;
 const int  HEAL_AMOUNT = 20;
 const char HEAL_CHAR = 'H';
 
+
 void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& en) {
     char key = _getch();
 
@@ -15,8 +16,19 @@ void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
     else if (key == 'd' || key == 'D' || key == 'в' || key == 'В') dx = 1;
     else return;
 
-    int nx = pl.x + dx;
-    int ny = pl.y + dy;
+    int double_move = 1;
+    if (getBonus) {
+        double_move = 2;
+    }
+
+
+    int nx = pl.x + dx * double_move;
+    int ny = pl.y + dy * double_move;
+
+    if (double_move == 2 && (ny < 0 || ny >= H || nx < 0 || nx >= W || map[ny][nx] == '#')) {
+        nx = pl.x + dx;
+        ny = pl.y + dy;
+    }
 
     if (ny < 0 || ny >= H || nx < 0 || nx >= W) return;
 
@@ -24,6 +36,11 @@ void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
 
     if (map[ny][nx] == HEAL_CHAR) {
         pl.hp += HEAL_AMOUNT;
+        map[ny][nx] = ' ';
+    }
+
+    if (map[ny][nx] == BONUS_SYMB) {
+        getBonus = true;
         map[ny][nx] = ' ';
     }
 
