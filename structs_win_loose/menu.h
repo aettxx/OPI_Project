@@ -1,7 +1,6 @@
 #pragma once
 #include <vector>
 #include <string>
-
 #include "structs_win_loose.h"
 
 using namespace std;
