@@ -1,7 +1,10 @@
 #pragma once
 #include <vector>
 #include <string>
+
 #include "structs_win_loose.h"
 
-void drawMap(std::vector<std::string>& map, Player& pl, std::vector<Enemy>& en);
-void MainMenu(std::vector<std::string>& map, Player& pl, std::vector<Enemy>& en);
+using namespace std;
+
+void MainMenu();
+void drawMap(vector<string>& map, Player& pl, vector<Enemy>& en);
