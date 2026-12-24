@@ -1,18 +1,18 @@
 ﻿#include "move.h"
-#include <conio.h>
+#include "raylib.h"
 
 
+    
 
-
-void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& en) {
-    wchar_t key = _getwch();
+bool movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& en) {
+    
 
     int dx = 0; int dy = 0;
-    if (key == L'w' || key == L'W' || key == L'ц' || key == L'Ц') dy = -1;
-    else if (key == L's' || key == L'S' || key == L'ы' || key == L'Ы') dy = 1;
-    else if (key == L'a' || key == L'A' || key == L'ф' || key == L'Ф') dx = -1;
-    else if (key == L'd' || key == L'D' || key == L'в' || key == L'В') dx = 1;
-    else return;
+    if (IsKeyPressed(KEY_W)) dy = -1;
+    else if (IsKeyPressed(KEY_S)) dy = 1;
+    else if (IsKeyPressed(KEY_A)) dx = -1;
+    else if (IsKeyPressed(KEY_D)) dx = 1;
+    else return false;
 
     int double_move = 1;
     if (getBonus) {
@@ -28,9 +28,9 @@ void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
         ny = pl.y + dy;
     }
 
-    if (ny < 0 || ny >= H || nx < 0 || nx >= W) return;
+    if (ny < 0 || ny >= H || nx < 0 || nx >= W) return false;
 
-    if (map[ny][nx] == '#') return;
+    if (map[ny][nx] == '#') return false;
 
     if (map[ny][nx] == HEAL_CHAR) {
         pl.hp += HEAL_AMOUNT;
@@ -57,4 +57,5 @@ void movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
     pl.y = ny;
     pl.x = nx;
     map[pl.y][pl.x] = '1';
+    return true;
 }

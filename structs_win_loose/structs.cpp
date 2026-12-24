@@ -1,34 +1,23 @@
 #include <iostream>
-#include <windows.h>
 #include <string>
+#include <vector>
+
 #include "structs_win_loose.h"
+#include "raylib.h"
+
 
 bool getBonus = false;
-
-void reset_cursor() {
-	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-	COORD cursorPos = { 0, 0 };
-	SetConsoleCursorPosition(hConsole, cursorPos);           // обе функции для того чтобы не мигал экран и не бегал курсор
-}
-
-void hide_cursor() {
-	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-	CONSOLE_CURSOR_INFO cursorInfo;
-	GetConsoleCursorInfo(hConsole, &cursorInfo);
-	cursorInfo.bVisible = false;
-	SetConsoleCursorInfo(hConsole, &cursorInfo);
-}
 
 bool finish(Player& pl, std::vector<Enemy>& en) {  // функция конца
 
 	if (pl.hp <= 0) {
-		system("cls");
-		std::cout << "\n\n";
-		std::cout << "\t=========================================\n";
-		std::cout << "\t||                                     ||\n";
-		std::cout << "\t||            GAME   OVER!             ||\n";
-		std::cout << "\t||                                     ||\n";
-		std::cout << "\t=========================================\n\n";
+		DrawRectangle(0, 0, 1920, 1080, Fade(BLACK, 0.75f));
+
+		DrawRectangle(560, 340, 800, 360, BLACK);
+		DrawRectangleLines(560, 340, 800, 360, RED);
+		DrawText("GAME OVER", 715, 410, 80, RED);
+		DrawText("You ran out of HP!", 765, 520, 36, RAYWHITE);
+		DrawText("Press ENTER to exit to menu", 730, 610, 32, LIGHTGRAY);
 		return true;
 	}
 
@@ -41,13 +30,15 @@ bool finish(Player& pl, std::vector<Enemy>& en) {  // функция конца
 	}
 
 	if (!any_alive) {
-		system("cls");
-		std::cout << "\n\n";
-		std::cout << "\t=========================================\n";
-		std::cout << "\t||                                     ||\n";
-		std::cout << "\t||            YOU ARE WIN!             ||\n";
-		std::cout << "\t||                                     ||\n";
-		std::cout << "\t=========================================\n\n";
+		DrawRectangle(0, 0, 1920, 1080, Fade(BLACK, 0.75f));
+
+		DrawRectangle(560, 340, 800, 360, DARKBLUE);
+		DrawRectangleLines(560, 340, 800, 360, GOLD);
+
+		DrawText("YOU WIN!", 760, 410, 80, GOLD);
+		DrawText("All enemies defeated!", 730, 520, 36, RAYWHITE);
+		DrawText("Press ENTER to exit to menu", 710, 610, 32, LIGHTGRAY);
+
 		return true;
 	}
 	return false;
