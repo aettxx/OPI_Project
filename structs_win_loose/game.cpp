@@ -50,7 +50,7 @@ void MainMenu() {
 			DrawText("Blue Circle - You (100 HP)", 620, 410, 38, SKYBLUE);
 			DrawText("Red Square - Enemy (-30 HP)", 620, 480, 38, RED);
 			DrawText("White Cross - Medkit (+20 HP)", 620, 550, 38, PINK);
-			DrawText("Yellow Square - Double Step Bonus", 620, 620, 38, GOLD);
+			DrawText("Yellow Square - Double Step Bonus (hold left SHIFT)", 620, 620, 38, GOLD);
 			DrawText("Press ESC to return", 740, 820, 34, GRAY);
 
 
@@ -103,10 +103,10 @@ void drawMap(vector<string>& map, Player& pl, vector<Enemy>& en) {
 
 	int marginy_panel = 850;
 	DrawText(TextFormat("Player HP: %d", pl.hp), marginx + 20, marginy_panel, 44, pl.hp > 30 ? GREEN : RED);
-	DrawText(TextFormat("Enemies left: %d", static_cast<int>(en.size())), 780, marginy_panel, 44, RED);
+	DrawText(TextFormat("Enemies left: %d", static_cast<int>(en.size())), 580, marginy_panel, 44, RED);
 
 	if (getBonus) {
-		DrawText("DOUBLE STEP: ON", 1420, marginy_panel, 44, GOLD);
+		DrawText("DOUBLE STEP: ON (left SHIFT to use)", 1010, marginy_panel, 44, GOLD);
 	}
 	else {
 		DrawText("DOUBLE STEP: OFF", 1420, marginy_panel, 44, BLACK);

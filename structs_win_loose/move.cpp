@@ -15,13 +15,15 @@ bool movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
     else return false;
 
     int double_move = 1;
-    if (getBonus) {
+    if (getBonus && (IsKeyDown(KEY_LEFT_SHIFT))) {
         double_move = 2;
     }
 
 
     int nx = pl.x + dx * double_move;
     int ny = pl.y + dy * double_move;
+
+    
 
     if (double_move == 2 && (ny < 0 || ny >= H || nx < 0 || nx >= W || map[ny][nx] == '#')) {
         nx = pl.x + dx;
@@ -32,14 +34,27 @@ bool movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
 
     if (map[ny][nx] == '#') return false;
 
+    if (double_move == 2 && map[pl.y + ((dy * double_move) / 2)][pl.x + ((dx * double_move) / 2)] == HEAL_CHAR) {
+        pl.hp += HEAL_AMOUNT;
+        map[pl.y + ((dy * double_move) / 2)][pl.x + ((dx * double_move) / 2)] = ' ';
+    }
+
     if (map[ny][nx] == HEAL_CHAR) {
         pl.hp += HEAL_AMOUNT;
         map[ny][nx] = ' ';
+        
+        
     }
+
+    
 
     if (map[ny][nx] == BONUS_SYMB) {
         getBonus = true;
         map[ny][nx] = ' ';
+    }
+
+    if (pl.hp > 100) {
+        pl.hp = 100;
     }
 
     if (map[ny][nx] == 'G') {
@@ -52,6 +67,8 @@ bool movePlayer(Player& pl, std::vector<std::string>& map, std::vector<Enemy>& e
             }
         }
     }
+
+    
 
     map[pl.y][pl.x] = ' ';
     pl.y = ny;
